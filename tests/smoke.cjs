@@ -127,7 +127,20 @@ async function main() {
       assert(await evaluate("!document.getElementById('invitation').hidden"));
       assert(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
       assert(await evaluate("document.querySelector('.closing-marie').getBoundingClientRect().width <= 155"));
-      assert.equal(await evaluate("document.getElementById('days').textContent"), "--");
+      assert(await evaluate("document.getElementById('days').textContent !== '--'"));
+      assert.equal(await evaluate("document.querySelector('.address-line').textContent"), "Mercedes Gallagher de Parks 377, San Miguel 15087");
+      assert.equal(await evaluate("document.getElementById('mapLink').href"), "https://maps.app.goo.gl/rHdzSXd5c4XNAt5H8");
+      assert(await evaluate(`(() => {
+        const section = document.querySelector('.location').getBoundingClientRect();
+        const card = document.querySelector('.address-paper').getBoundingClientRect();
+        const cat = document.querySelector('.location-marie').getBoundingClientRect();
+        const center = r => r.left + r.width / 2;
+        return Math.abs(center(section) - center(card)) < 1 && Math.abs(center(section) - center(cat)) < 1;
+      })()`));
+      if (width > 640) {
+        assert(await evaluate("document.querySelector('.memory-bow').getBoundingClientRect().top >= document.querySelector('.memory-marie').getBoundingClientRect().bottom"));
+        assert(await evaluate("document.querySelector('.memory .scene-flags').getBoundingClientRect().bottom <= document.querySelector('.memory h2').getBoundingClientRect().top"));
+      }
       const broken = await evaluate("Array.from(document.images).filter(i => i.complete && !i.naturalWidth).map(i => i.src)");
       assert.deepEqual(broken, []);
       if (label) {
@@ -135,6 +148,12 @@ async function main() {
         await evaluate("Promise.all(Array.from(document.images, i => { i.loading='eager'; return i.decode().catch(() => {}); })).then(() => true)");
         const size = await send("Page.getLayoutMetrics");
         await screenshot("invitacion-" + label, width, Math.ceil(size.cssContentSize.height));
+        const location = await evaluate("(() => { const r = document.querySelector('.location').getBoundingClientRect(); return { y: r.top + scrollY, height: r.height }; })()");
+        const crop = await send("Page.captureScreenshot", {
+          format: "png", captureBeyondViewport: true, fromSurface: true,
+          clip: { x: 0, y: Math.max(0, Math.floor(location.y) - 12), width, height: Math.ceil(location.height) + 24, scale: 1 }
+        });
+        fs.writeFileSync(path.join(screenshots, "ubicacion-" + label + ".png"), Buffer.from(crop.data, "base64"));
       }
       await evaluate(`document.getElementById('guestName').value='Invitado de prueba';
         document.querySelector('[name=attendance][value=yes]').click();
@@ -176,7 +195,7 @@ async function main() {
         get() { return testConfig; },
         set(value) { testConfig = { ...value, dateTime: "2030-01-16T16:00:00-05:00",
           endDateTime: "2030-01-16T18:00:00-05:00", venue: "Lugar de prueba",
-          address: "Dirección de prueba", whatsapp: "51900000000",
+          address: "Dirección de prueba", mapUrl: "https://www.google.com/maps/search/?api=1&query=Prueba", whatsapp: "51900000000",
           rsvpEndpoint: location.search.includes("sheet-test") ? "https://script.google.com/macros/s/test/exec" : "" }; }
       });
       window.rsvpTestPayloads = [];
@@ -186,7 +205,7 @@ async function main() {
         const data = JSON.parse(options.body.get("payload"));
         window.rsvpTestPayloads.push(data);
         if (location.search.includes("receipt-test")) return Promise.reject(new TypeError("CORS simulado"));
-        if (window.rsvpTestPayloads.length === 1) return Promise.reject(new Error("Fallo simulado"));
+        if (window.rsvpTestPayloads.length === 1 && !location.search.includes("no-test")) return Promise.reject(new Error("Fallo simulado"));
         return Promise.resolve(new Response(JSON.stringify({ ok: true, id: data.id }), { status: 200 }));
       };
       const append = Element.prototype.append;
@@ -217,8 +236,17 @@ async function main() {
     await evaluate("document.getElementById('rsvpForm').requestSubmit(); true");
     await delay(150);
     assert(await evaluate("document.getElementById('replyDialog').open"));
-    assert.equal(await evaluate("document.getElementById('replyTitle').textContent"), "¡Respuesta guardada!");
+    assert.equal(await evaluate("document.getElementById('replyTitle').textContent"), "¡Nos vemos en la fiesta, Invitado!");
+    assert(await evaluate("!document.getElementById('calendarActions').hidden"));
     assert(await evaluate("window.rsvpTestPayloads.length === 2 && window.rsvpTestPayloads[0].id === window.rsvpTestPayloads[1].id"));
+    await navigate(base + "/?sheet-test&no-test");
+    await evaluate("document.getElementById('guestName').value='Rodrigo Pérez'; document.querySelector('[name=attendance][value=no]').click(); document.getElementById('guestMessage').value='Un abrazo'; document.getElementById('rsvpForm').requestSubmit(); true");
+    await delay(150);
+    assert(await evaluate("document.getElementById('replyDialog').open"));
+    assert.equal(await evaluate("document.getElementById('replyTitle').textContent"), "¡Gracias por avisarme, Rodrigo!");
+    assert(await evaluate("document.getElementById('replyExplanation').textContent.includes('no puedas acompañarme')"));
+    assert(await evaluate("document.getElementById('calendarActions').hidden && !document.querySelector('.confetti')"));
+    assert(await evaluate("window.rsvpTestPayloads[0].attendance === 'no' && window.rsvpTestPayloads[0].count === 0"));
     await navigate(base + "/?sheet-test&receipt-test");
     await evaluate(`document.getElementById('guestName').value='Invitado de prueba';
       document.querySelector('[name=attendance][value=yes]').click();
@@ -237,7 +265,7 @@ async function main() {
         document.getElementById("guestMessage").value = "Prueba de conexión, se puede borrar.";
         document.getElementById("rsvpForm").requestSubmit(); true`);
       await until(() => evaluate("document.getElementById('replyDialog').open || document.getElementById('formStatus').textContent.includes('No pudimos verificar')"), "envío real", 45000);
-      assert.equal(await evaluate("document.getElementById('replyTitle').textContent"), "¡Respuesta guardada!");
+      assert.equal(await evaluate("document.getElementById('replyTitle').textContent"), "¡Gracias por avisarme, Prueba!");
       console.log("OK: envío real confirmado por el navegador. Retirar la fila de prueba por ID.");
     }
     await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });

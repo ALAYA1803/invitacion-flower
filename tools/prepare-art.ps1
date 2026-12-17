@@ -147,6 +147,7 @@ $sizes = @{
     'assets\decorations\birthday-cake.png'=420
     'assets\decorations\butterfly.png'=260
     'assets\decorations\flowers.png'=300
+    'assets\characters\gatita-mapa.png'=420
     'assets\papeleria\cartel-escarchado.png'=1000
     'assets\papeleria\regalo-estrellitas.png'=300
 }

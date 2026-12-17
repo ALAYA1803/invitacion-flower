@@ -121,21 +121,23 @@
     </section>
 
     <section class="scene location" id="ubicacion">
-      <img class="location-streamer" src="assets/papeleria/serpentina.png" alt="" loading="lazy">
-      <img class="location-balloons sticker" src="assets/optimized/balloons.png" alt="" loading="lazy">
       <div class="scene-heading">
         <p class="print-label">El lugar de la fiesta</p>
         <h2>¿Dónde será la fiesta?</h2>
       </div>
-      <div class="address-paper">
-        <p class="venue" data-event="venue">Por confirmar</p>
-        <p class="address-line" data-event="address">La dirección se compartirá pronto.</p>
-        <div class="location-actions">
-          <a class="print-button" id="mapLink" target="_blank" rel="noopener noreferrer" hidden>Cómo llegar</a>
-          <button class="print-button secondary" type="button" id="copyAddress" hidden>Copiar dirección</button>
+      <div class="location-details">
+        <img class="location-balloons sticker" src="assets/optimized/balloons.png" alt="" loading="lazy">
+        <img class="location-marie sticker" src="assets/optimized/gatita-mapa.png" alt="" loading="lazy">
+        <div class="address-paper">
+          <p class="venue" data-event="venue">Por confirmar</p>
+          <p class="address-line" data-event="address">La dirección se compartirá pronto.</p>
+          <div class="location-actions">
+            <a class="print-button" id="mapLink" target="_blank" rel="noopener noreferrer" hidden>Cómo llegar</a>
+            <button class="print-button secondary" type="button" id="copyAddress" hidden>Copiar dirección</button>
+          </div>
+          <p class="feedback" id="copyFeedback" role="status"></p>
+          <p id="dressCode" hidden></p>
         </div>
-        <p class="feedback" id="copyFeedback" role="status"></p>
-        <p id="dressCode" hidden></p>
       </div>
     </section>
 

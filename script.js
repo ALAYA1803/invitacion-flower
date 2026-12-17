@@ -238,6 +238,7 @@ $("rsvpForm").addEventListener("submit", async e => {
     return;
   }
   const message = $("guestMessage").value.trim();
+  const firstName = name.split(/\s+/)[0];
   const summary = ["¡Hola " + (cfg.name || "Flor Maria") + "!", "Soy " + name + ".",
     attendance === "yes" ? "Confirmo mi asistencia a tus 30 añitos." : "Esta vez no podré acompañarte.",
     attendance === "yes" ? "Personas en total: " + $("guestCount").value : "",
@@ -254,8 +255,12 @@ $("rsvpForm").addEventListener("submit", async e => {
     $("formStatus").textContent = "Enviando tu respuesta…";
     try {
       await saveRsvp({ name, attendance, count: attendance === "yes" ? Number($("guestCount").value) : 0, message });
-      $("replyTitle").textContent = "¡Respuesta guardada!";
-      $("replyExplanation").textContent = "Tu respuesta llegó a la hoja de Flor Maria. ¡Gracias por avisarme!";
+      $("replyTitle").textContent = attendance === "yes"
+        ? "¡Nos vemos en la fiesta, " + firstName + "!"
+        : "¡Gracias por avisarme, " + firstName + "!";
+      $("replyExplanation").textContent = attendance === "yes"
+        ? "Tu asistencia quedó confirmada. ¡Te espero para celebrar mis 30 añitos!"
+        : "Tu respuesta quedó guardada. Qué pena que esta vez no puedas acompañarme. ¡Espero que nos veamos pronto!";
       $("sendWhatsApp").hidden = true;
       $("calendarActions").hidden = !start || attendance !== "yes";
       $("formStatus").textContent = "Respuesta guardada.";
@@ -273,6 +278,9 @@ $("rsvpForm").addEventListener("submit", async e => {
   const ready = /^\d{8,15}$/.test(phone);
   $("sendWhatsApp").hidden = !ready;
   $("calendarActions").hidden = !start || attendance !== "yes";
+  $("replyTitle").textContent = attendance === "yes"
+    ? "Tu confirmación está lista, " + firstName
+    : "Tu respuesta está lista, " + firstName;
   $("replyExplanation").textContent = ready
     ? "Abre WhatsApp y pulsa Enviar para hacer llegar tu respuesta."
     : "El número de WhatsApp aún no está configurado. Tu respuesta no se ha enviado.";

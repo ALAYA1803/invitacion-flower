@@ -4,6 +4,8 @@
 
 `characters/gatita-marie.png` fue aportada para la portada de la invitación. No se proporcionó información sobre su licencia.
 
+`characters/gatita-mapa.png` fue aportada para la ubicación. La copia de menor tamaño está en `optimized/gatita-mapa.png`.
+
 La carpeta `referencias/` conserva los archivos recibidos. La dirección visual toma de las tarjetas antiguas los bordes impresos, los campos para completar y los contornos gruesos. Los carteles de tecnopor de las referencias 3, 4, 6, 7 y 8 inspiraron el título con escarcha. Las fotos de decoración aportaron los banderines y los colores de fiesta.
 
 `characters/marie-corazones.png` es un fotograma recortado del GIF de Marie con corazones recibido con el proyecto. `characters/gata-marie-corazones-loop.gif` conserva la animación y activa el bucle infinito.

@@ -14,7 +14,7 @@ Visita `http://127.0.0.1:8000`. Puedes cambiar el puerto con la variable de ento
 
 ## Configurar la fiesta
 
-Edita `config.js`. Completa `dateTime` con fecha y hora ISO y el desfase de Lima, por ejemplo `2027-01-16T16:00:00-05:00`. El ejemplo muestra el formato. La fecha real sigue pendiente. Puedes indicar `endDateTime` si conoces la hora de cierre.
+Los datos de la fiesta están en `config.js`. La fecha configurada es el 19 de diciembre de 2026 a las 9 p. m., hora de Lima. Puedes modificar `dateTime` en formato ISO con el desfase `-05:00` e indicar `endDateTime` si conoces la hora de cierre.
 
 También puedes completar `venue`, `address`, `mapUrl`, `whatsapp` y `dressCode`. Escribe el número de WhatsApp con código de país y sin símbolos.
 
@@ -41,7 +41,7 @@ git remote add origin https://github.com/ALAYA1803/invitacion-flower.git
 git push -u origin main
 ```
 
-Si `origin` ya existe, comprueba su destino con `git remote -v` antes del envío. Revisa `git status` antes de confirmar, especialmente las referencias y capturas que quedarán públicas.
+Si `origin` ya existe, comprueba su destino con `git remote -v` antes del envío. Revisa `git status` antes de confirmar. Las referencias y capturas locales están excluidas de Git.
 
 En GitHub abre **Settings → Pages → Build and deployment**, elige **Deploy from a branch**, rama `main` y carpeta `/(root)`. Guarda y espera a que GitHub muestre la URL publicada. Este proyecto aún no se ha subido desde aquí.
 
@@ -59,7 +59,7 @@ La prueba utiliza Edge, Chrome o Chromium instalados. Si el navegador está en o
 
 Las pruebas normales usan datos simulados y mantienen desactivado el envío real. La variable `LIVE_RSVP_TEST=1` habilita expresamente un envío de prueba a la hoja configurada. El comando muestra el ID para que puedas retirar esa fila.
 
-Las capturas muestran la invitación con los datos reales aún pendientes. La prueba de configuración usa datos ficticios solo dentro del navegador de prueba.
+Las capturas muestran la invitación con los datos configurados. La prueba de configuración usa datos ficticios solo dentro del navegador de prueba.
 
 ## Recursos
 
