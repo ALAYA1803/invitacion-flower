@@ -1,0 +1,45 @@
+{
+  "method": "Generación de imágenes integrada para los adornos ilustrativos; exportación raster de gráficos propios de interfaz para capas geométricas.",
+  "records": [
+    {
+      "name": "marie-sitting",
+      "prompt": "One isolated full-body illustration of Marie, the white kitten from The Aristocats, sitting with her front paws together, classic 2D cel-animation look with pink head and neck bows, blue eyes. Vintage early-2000s children's birthday party clipart style, crisp hand-inked outlines, gentle pastel colors. No words, no logo, no border or ground, centered with room around silhouette.",
+      "available": false
+    },
+    {
+      "name": "marie-lying",
+      "prompt": "One isolated full-body illustration of Marie, the white kitten from The Aristocats, reclining with front paws extended, playful gaze, classic 2D cel-animation look, pink head and neck bows, blue eyes. Vintage early-2000s children's birthday party clipart style, crisp outlines, gentle pastel colors. No words, no logo, no background, centered with breathing room.",
+      "available": false
+    },
+    {
+      "name": "marie-playful",
+      "prompt": "One isolated full-body illustration of Marie, the white kitten from The Aristocats, playfully looking over her shoulder with raised fluffy tail, classic 2D cel-animation look, pink head and neck bows, blue eyes. Vintage early-2000s children's birthday party clipart style, crisp outlines, pastel colors. No words, no logo, no background, centered.",
+      "available": false
+    },
+    {
+      "name": "pink-bow",
+      "prompt": "One large beautiful pastel pink satin ribbon bow with two loops and two flowing short ribbon tails, front view, vintage 2005 children's birthday invitation clipart, very soft pastel shading, fine softly defined outline. Completely isolated, symmetrical, no text, no other objects.",
+      "available": true
+    },
+    {
+      "name": "balloons",
+      "prompt": "One small bunch of three shiny inflated round birthday balloons in pastel pink, light lavender and blush white, thin curling pastel strings bundled together, 2005 children's birthday clip-art, subtle soft shading, full silhouette visible. Completely isolated. No text or other objects.",
+      "available": true
+    },
+    {
+      "name": "birthday-cake",
+      "prompt": "One charming two-tier birthday cake with pale pink icing, white scalloped frosting, pastel pink bow and little heart decorations, small candles, vintage early-2000s hand-drawn children's party clipart, pastel soft shading, isolated full silhouette, no lettering, no people.",
+      "available": true
+    },
+    {
+      "name": "butterfly",
+      "prompt": "One enchanting little butterfly, open wings in pale pink and lilac, vintage early-2000s girly clipart style, gently outlined and shaded, isolated, symmetrical, no lettering.",
+      "available": true
+    },
+    {
+      "name": "flowers",
+      "prompt": "One small decorative cluster of three pastel pink and cream daisy blossoms, tiny pale green leaves, vintage 2005 childhood party card clipart, soft airbrushed shades, isolated on transparent background, no text.",
+      "available": true
+    }
+  ]
+}

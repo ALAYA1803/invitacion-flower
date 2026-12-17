@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es-PE" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8c6dc">
+  <meta name="description" content="¡Flor Maria te invita a festejar sus 30 añitos!">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alaya1803.github.io/invitacion-flower/">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Mis 30 añitos · Flor Maria">
+  <meta property="og:title" content="Mis 30 añitos · Flor Maria">
+  <meta property="og:description" content="¡Flor Maria cumple 30 añitos! Abre el sobre y confirma tu asistencia. 💗">
+  <!-- node tools/configure-share.cjs https://usuario.github.io/repositorio/ -->
+  <meta property="og:image" content="https://alaya1803.github.io/invitacion-flower/assets/papeleria/portada-social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tarjeta rosa Mis 30 añitos de Flor Maria con Marie">
+  <title>Mis 30 añitos · Flor Maria</title>
+  <link rel="icon" href="assets/decorations/hearts.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="is-closed">
+  <section class="opening" id="opening" aria-label="Abre tu invitación">
+    <div class="opening-paper">
+      <img class="opening-flags" src="assets/papeleria/banderines.png" alt="">
+      <div class="opening-copy">
+        <p class="print-label">Cumpleaños de Flor Maria</p>
+        <h1>¡Tienes una invitación<br>muy especial!</h1>
+      </div>
+      <div class="envelope-scene">
+        <img class="opening-balloons sticker" src="assets/optimized/balloons.png" alt="">
+        <img class="opening-marie sticker" src="assets/characters/gatita-marie.png" alt="">
+        <button class="envelope" id="envelopeButton" type="button" aria-label="Abrir el sobre">
+          <img class="envelope-layer envelope-back" src="assets/envelope/envelope-back.png" alt="">
+          <span class="letter-preview">
+            <img src="assets/optimized/pink-bow.png" alt="">
+            <strong>Mis 30 añitos</strong><small>Flor Maria</small>
+          </span>
+          <img class="envelope-layer envelope-front" src="assets/envelope/envelope-front.png" alt="">
+          <img class="envelope-layer envelope-flap" src="assets/envelope/envelope-flap.png" alt="">
+          <span class="envelope-bow-wrap"><img src="assets/optimized/pink-bow.png" alt=""></span>
+          <img class="envelope-seal" src="assets/envelope/envelope-seal.png" alt="">
+        </button>
+      </div>
+      <button class="print-button" id="openButton" type="button">Abrir mi invitación</button>
+      <p class="opening-hint">Toca el sobre para descubrirla</p>
+      <img class="opening-spark" src="assets/decorations/sparkles.png" alt="">
+    </div>
+  </section>
+
+  <main id="invitation" hidden>
+    <section class="hero" id="inicio" aria-label="Tarjeta de cumpleaños">
+      <article class="birthday-card">
+        <img class="card-flags" src="assets/papeleria/banderines.png" alt="">
+        <img class="card-heart card-heart-left" src="assets/decorations/hearts.png" alt="">
+        <img class="card-heart card-heart-right" src="assets/decorations/hearts.png" alt="">
+        <p class="card-intro">¡Te invito a festejar mi cumpleaños!</p>
+        <div class="card-main">
+          <div class="title-area">
+            <div class="title-plaque">
+              <img src="assets/optimized/cartel-escarchado.png" alt="">
+              <h1 id="hero-heading" tabindex="-1">Mis <span>30</span><br>añitos</h1>
+            </div>
+            <p class="celebrant">Flor Maria</p>
+          </div>
+          <div class="character-stage">
+            <img class="stage-balloons sticker" src="assets/optimized/balloons.png" alt="">
+            <img class="stage-marie sticker" src="assets/characters/marie-sitting.png" alt="Marie, la gatita de Los Aristogatos">
+            <img class="stage-butterfly sticker" src="assets/optimized/butterfly.png" alt="">
+            <img class="stage-flowers" src="assets/optimized/flowers.png" alt="">
+          </div>
+        </div>
+        <div class="printed-details" aria-label="Datos de la fiesta">
+          <div><span>Día</span><strong data-event="date">Por confirmar</strong></div>
+          <div><span>Hora</span><strong data-event="time">Por confirmar</strong></div>
+          <div><span>Lugar</span><strong data-event="venue">Por confirmar</strong></div>
+        </div>
+        <p class="card-signoff">¡No faltes!</p>
+        <a class="card-rsvp" href="#confirmar">Confirmar asistencia</a>
+        <img class="card-bottom-bow" src="assets/optimized/pink-bow.png" alt="">
+      </article>
+      <a class="page-turn" href="#recuerdos">
+        <img class="turn-paw first" src="assets/decorations/paw-prints.png" alt="">
+        Sigue descubriendo <span aria-hidden="true">↓</span>
+        <img class="turn-paw second" src="assets/decorations/paw-prints.png" alt="">
+      </a>
+    </section>
+
+    <section class="scene memory" id="recuerdos">
+      <img class="scene-flags" src="assets/papeleria/banderines.png" alt="" loading="lazy">
+      <div class="memory-art" aria-hidden="true">
+        <img class="memory-cake sticker" src="assets/optimized/birthday-cake.png" alt="" loading="lazy">
+        <img class="memory-marie sticker" src="assets/characters/marie-playful.png" alt="" loading="lazy">
+        <img class="memory-gift sticker" src="assets/optimized/regalo-estrellitas.png" alt="" loading="lazy">
+        <img class="memory-bow" src="assets/optimized/pink-bow.png" alt="" loading="lazy">
+      </div>
+      <div class="memory-copy">
+        <h2>Por un día, volvamos a ser niños</h2>
+        <p>Recordemos aquellas fiestas llenas de globos, piñatas, juegos, dulces y sorpresas. Porque cumplir años también es una oportunidad para disfrutar como cuando éramos pequeños.</p>
+        <p class="handwritten">Porque los años pasan, pero nunca dejamos de ser niños.</p>
+      </div>
+    </section>
+
+    <section class="scene countdown-scene" id="cuenta">
+      <img class="countdown-candle" src="assets/papeleria/vela.png" alt="" loading="lazy">
+      <div class="scene-heading">
+        <p class="print-label">Cuenta regresiva</p>
+        <h2>¡Falta poquito para mi cumple!</h2>
+      </div>
+      <div class="countdown" aria-label="Cuenta regresiva para el cumpleaños">
+        <div><strong id="days">--</strong><span>Días</span></div>
+        <div><strong id="hours">--</strong><span>Horas</span></div>
+        <div><strong id="minutes">--</strong><span>Minutos</span></div>
+        <div><strong id="seconds">--</strong><span>Segundos</span></div>
+      </div>
+      <p class="countdown-note" id="countdownNote">La fecha se anunciará muy pronto.</p>
+    </section>
+
+    <section class="scene location" id="ubicacion">
+      <img class="location-streamer" src="assets/papeleria/serpentina.png" alt="" loading="lazy">
+      <img class="location-balloons sticker" src="assets/optimized/balloons.png" alt="" loading="lazy">
+      <div class="scene-heading">
+        <p class="print-label">El lugar de la fiesta</p>
+        <h2>¿Dónde será la fiesta?</h2>
+      </div>
+      <div class="address-paper">
+        <p class="venue" data-event="venue">Por confirmar</p>
+        <p class="address-line" data-event="address">La dirección se compartirá pronto.</p>
+        <div class="location-actions">
+          <a class="print-button" id="mapLink" target="_blank" rel="noopener noreferrer" hidden>Cómo llegar</a>
+          <button class="print-button secondary" type="button" id="copyAddress" hidden>Copiar dirección</button>
+        </div>
+        <p class="feedback" id="copyFeedback" role="status"></p>
+        <p id="dressCode" hidden></p>
+      </div>
+    </section>
+
+    <section class="scene rsvp" id="confirmar">
+      <img class="rsvp-marie sticker" src="assets/characters/marie-smiling.png" alt="" loading="lazy">
+      <div class="scene-heading">
+        <p class="print-label">Una notita para Flor Maria</p>
+        <h2>¿Vendrás a mi cumple?</h2>
+      </div>
+      <form id="rsvpForm">
+        <label for="guestName">Nombre y apellido</label>
+        <input id="guestName" name="guestName" placeholder="Escribe tu nombre" autocomplete="name" required maxlength="100">
+        <fieldset>
+          <legend>¿Podrás venir?</legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="attendance" value="yes" required> ¡Sí, ahí estaré!</label>
+            <label class="option"><input type="radio" name="attendance" value="no"> Esta vez no podré</label>
+          </div>
+        </fieldset>
+        <div id="guestCountWrap" hidden>
+          <label for="guestCount">¿Cuántas personas en total?</label>
+          <select id="guestCount" name="guestCount">
+            <option value="1">Solo yo</option><option value="2">2 personas</option>
+            <option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option>
+          </select>
+        </div>
+        <label for="guestMessage">Un mensajito (opcional)</label>
+        <textarea id="guestMessage" name="guestMessage" maxlength="300" rows="3" placeholder="Déjame unas palabras…"></textarea>
+        <p class="form-privacy" id="formPrivacy" hidden>Tu respuesta se guardará en la hoja privada de Flor Maria para organizar la fiesta.</p>
+        <button class="print-button" type="submit">¡Confirmar mi asistencia!</button>
+        <p id="formStatus" class="feedback" role="status"></p>
+      </form>
+    </section>
+
+    <footer class="closing">
+      <img class="closing-lace" src="assets/decorations/lace-border.png" alt="" loading="lazy">
+      <picture class="closing-marie sticker">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/characters/gata-marie-corazones-poster.png">
+        <img src="assets/characters/gata-marie-corazones-loop.gif" alt="" loading="lazy">
+      </picture>
+      <p>¡Te espero con mucho cariño!</p>
+      <strong>Flor Maria ♡</strong>
+      <button class="replay" id="replayButton" type="button">Volver a abrir el sobre</button>
+    </footer>
+  </main>
+
+  <dialog id="replyDialog" aria-labelledby="replyTitle">
+    <button class="dialog-close" id="closeDialog" type="button" aria-label="Cerrar">×</button>
+    <img class="dialog-marie sticker" src="assets/characters/marie-smiling.png" alt="">
+    <h2 id="replyTitle">Tu mensajito está listo</h2>
+    <p id="replyExplanation"></p>
+    <p class="reply-summary" id="replySummary"></p>
+    <a class="print-button" id="sendWhatsApp" target="_blank" rel="noopener noreferrer" hidden>Enviar por WhatsApp</a>
+    <div class="calendar-actions" id="calendarActions" hidden>
+      <a class="print-button secondary" id="calendarLink" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+      <button class="print-button secondary" id="downloadIcs" type="button">Descargar .ics</button>
+    </div>
+  </dialog>
+</body>
+</html>

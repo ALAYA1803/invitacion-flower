@@ -1,0 +1,522 @@
+@font-face {
+  font-family: "Lilita One";
+  src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --ink: #713955;
+  --berry: #a83d76;
+  --rose: #d369a0;
+  --pink: #f2a8cb;
+  --paper: #fff4f8;
+  --lavender: #ad80ce;
+  --cream: #fff1bd;
+  --display: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --body: "Trebuchet MS", Arial, sans-serif;
+  --script: "Comic Sans MS", "Segoe Print", cursive;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 20px }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--body);
+  background-color: #f8cde0;
+  background-image: repeating-linear-gradient(135deg, #f8cde0 0 18px, #f6c3db 18px 36px);
+}
+body.is-closed { overflow: hidden }
+button, input, textarea, select { font: inherit }
+button, a { -webkit-tap-highlight-color: transparent }
+button { cursor: pointer }
+img { display: block; max-width: 100%; pointer-events: none }
+[hidden] { display: none !important }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #82375e;
+  outline-offset: 4px;
+}
+.sticker {
+  filter: drop-shadow(2px 0 0 #fff8fb) drop-shadow(-2px 0 0 #fff8fb)
+    drop-shadow(0 2px 0 #fff8fb) drop-shadow(0 4px 3px #9c51754d);
+}
+.print-label {
+  margin: 0 0 8px;
+  color: var(--berry);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.print-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 11px 25px;
+  color: #713552;
+  background: linear-gradient(#fff4f8 0%, #f7bdd7 56%, #ef9ec4 100%);
+  border: 2px solid #a94e7c;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 2px #ffe6f1, 0 4px 0 #b45b8b;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  transition: transform .18s, box-shadow .18s;
+}
+.print-button:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px #ffe6f1, 0 6px 0 #b45b8b }
+.print-button:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px #ffe6f1, 0 1px 0 #b45b8b }
+.print-button.secondary { background: #fff4f8; box-shadow: inset 0 0 0 2px #fff, 0 3px 0 #d58aaf }
+
+/* Portada como papel de invitación impreso. */
+.opening {
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-items: safe center;
+  justify-items: center;
+  padding: 24px;
+  overflow: auto;
+}
+.opening-paper, .birthday-card {
+  position: relative;
+  isolation: isolate;
+  background-color: #fbddeb;
+  background-image: url("assets/papeleria/borde-impreso.png"), url("assets/papeleria/borde-impreso.png"), url("assets/papeleria/papel-lunares.png");
+  background-position: top left, bottom left, top left;
+  background-repeat: repeat-x, repeat-x, repeat;
+  background-size: auto 12px, auto 12px, 80px 80px;
+  border: 5px double #b85c8b;
+  box-shadow: 0 0 0 4px #ffe8f2, 0 0 0 6px #cf79a3, 0 12px 22px #a65a8038;
+}
+.opening-paper::before, .birthday-card::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: -1;
+  border: 1px dashed #cf76a1;
+  pointer-events: none;
+}
+.opening-paper {
+  width: min(100%, 900px);
+  padding: 18px 38px 30px;
+  text-align: center;
+  border-radius: 17px;
+}
+.opening-flags { width: min(100%, 760px); margin: 0 auto 2px }
+.opening-copy h1, .scene h2, .closing strong, dialog h2 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+.opening-copy h1 {
+  margin: 0;
+  color: #c45b94;
+  font-size: clamp(33px, 5.2vw, 65px);
+  line-height: .98;
+  letter-spacing: -.035em;
+  -webkit-text-stroke: 2px #fff4fa;
+  paint-order: stroke fill;
+  text-shadow: 2px 3px #a7477a, 3px 5px #a7477a;
+}
+.envelope-scene {
+  position: relative;
+  width: min(100%, 720px);
+  height: clamp(245px, 34vw, 380px);
+  margin: 16px auto 8px;
+}
+.opening-balloons {
+  position: absolute;
+  right: 0;
+  top: 7%;
+  width: 17%;
+  height: 75%;
+  object-fit: contain;
+  transform: rotate(8deg);
+  animation: sway 6s ease-in-out infinite;
+}
+.opening-marie {
+  position: absolute;
+  left: -6%;
+  bottom: 1%;
+  width: 24%;
+  height: 70%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: rotate(-4deg);
+}
+.closing-marie img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.envelope {
+  position: absolute;
+  z-index: 1;
+  left: 18%;
+  bottom: 3%;
+  width: 64%;
+  aspect-ratio: 1200 / 780;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 1200px;
+  filter: drop-shadow(0 7px 5px #a65a8050);
+}
+.envelope-layer { position: absolute; inset: 0; width: 100%; height: 100% }
+.envelope-back { z-index: 1 }
+.letter-preview {
+  position: absolute;
+  z-index: 2;
+  inset: 8% 9% 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--berry);
+  background: var(--paper) url("assets/papeleria/papel-lunares.png");
+  border: 3px double var(--rose);
+  font-family: var(--display);
+  font-size: clamp(18px, 4vw, 35px);
+  transition: transform .85s cubic-bezier(.22,.7,.23,1) .42s;
+}
+.letter-preview img { width: 23%; height: 30%; object-fit: contain }
+.letter-preview small { font-family: var(--script); font-size: .55em }
+.envelope-front { z-index: 4 }
+.envelope-flap {
+  z-index: 5;
+  transform-origin: 50% 2.5%;
+  backface-visibility: hidden;
+  transition: transform .75s cubic-bezier(.4,0,.2,1);
+}
+.envelope-bow-wrap {
+  position: absolute;
+  z-index: 6;
+  inset: 27% 27% 24%;
+  transition: transform .4s, opacity .35s;
+}
+.envelope-bow-wrap img { width: 100%; height: 100%; object-fit: contain }
+.envelope-seal {
+  position: absolute;
+  z-index: 7;
+  width: 12%;
+  left: 44%;
+  top: 48%;
+  transition: transform .35s, opacity .3s;
+}
+.envelope.opening-now .envelope-seal, .envelope.opening-now .envelope-bow-wrap {
+  opacity: 0;
+  transform: translateY(-35%) scale(.8);
+}
+.envelope.opening-now .envelope-flap { transform: rotateX(177deg) }
+.envelope.opening-now .letter-preview { transform: translateY(-50%) scale(1.02) }
+.opening-hint { margin: 12px 0 0; color: #86506d; font-size: 13px }
+.opening-spark { position: absolute; width: 44px; right: 5%; top: 31%; animation: twinkle 3s infinite }
+.opening.fade-out { opacity: 0; transition: opacity .45s; pointer-events: none }
+
+/* La tarjeta conserva los bordes, las letras y los campos de las tarjetas de librería. */
+main { width: 100%; padding: 30px 16px 24px }
+.hero { display: grid; justify-items: center; width: 100%; margin: 0 auto }
+.birthday-card {
+  width: min(100%, 970px);
+  padding: 15px 36px 24px;
+  border-radius: 15px;
+  text-align: center;
+}
+.card-flags { width: min(100%, 780px); margin: 0 auto }
+.card-heart { position: absolute; width: 4%; max-width: 38px; top: 20% }
+.card-heart-left { left: 7%; transform: rotate(-15deg) }
+.card-heart-right { right: 7%; transform: rotate(15deg) }
+.card-intro {
+  margin: 0 0 6px;
+  font-family: var(--script);
+  font-weight: bold;
+  font-size: clamp(15px, 2.4vw, 23px);
+  color: var(--berry);
+}
+.card-main { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 12px; }
+.title-area { min-width: 0 }
+.title-plaque { position: relative; width: 100%; aspect-ratio: 1752 / 897; display: grid; place-items: center }
+.title-plaque img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.title-plaque h1 {
+  position: relative;
+  margin: 0;
+  color: #a83b78;
+  font: 400 clamp(36px, 6.5vw, 83px)/.85 var(--display);
+  letter-spacing: -.045em;
+  -webkit-text-stroke: 2px #fff5fa;
+  paint-order: stroke fill;
+  text-shadow: 2px 3px #763459;
+}
+.title-plaque h1 span {
+  color: #fff0a5;
+  font-size: 1.22em;
+  -webkit-text-stroke: 2px #a54176;
+  text-shadow: 2px 3px #87385f;
+}
+.celebrant {
+  display: inline-block;
+  color: var(--berry);
+  margin: 12px 0 0;
+  padding: 0 10px 4px;
+  border-bottom: 2px dotted #be6794;
+  font: 400 clamp(29px, 4.8vw, 56px)/1.1 var(--display);
+  -webkit-text-stroke: 1.5px #fff4fa;
+  paint-order: stroke fill;
+  text-shadow: 2px 2px #c86e9c;
+}
+.character-stage { position: relative; min-width: 0; height: clamp(220px, 33vw, 355px) }
+.stage-marie {
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 67%;
+  height: 95%;
+  object-fit: contain;
+  object-position: bottom;
+  z-index: 2;
+}
+.stage-balloons { position: absolute; width: 34%; height: 72%; top: 0; left: 0; object-fit: contain; z-index: 1 }
+.stage-butterfly { position: absolute; width: 23%; right: 0; top: 8%; transform: rotate(14deg); animation: sway 5s ease-in-out infinite }
+.stage-flowers { position: absolute; width: 30%; right: 0; bottom: 0; z-index: 3 }
+.printed-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.45fr;
+  gap: 12px;
+  width: min(100%, 750px);
+  margin: 20px auto 0;
+  padding: 13px 14px;
+  background: #fff4f9;
+  border: 2px dashed #c5709d;
+  border-radius: 8px;
+  text-align: left;
+}
+.printed-details div { min-width: 0 }
+.printed-details span { display: block; font: 400 18px var(--display); color: var(--berry) }
+.printed-details strong {
+  display: block;
+  padding: 2px 0 4px;
+  border-bottom: 1px dotted #b76e94;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.card-signoff {
+  margin: 12px 0 0;
+  font: 700 clamp(19px, 3vw, 28px) var(--script);
+  color: var(--berry);
+}
+.card-rsvp {
+  display: inline-block;
+  margin: 5px 0 2px;
+  color: var(--berry);
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.card-bottom-bow { position: absolute; width: 65px; bottom: 14px; right: 18px; transform: rotate(-10deg) }
+.page-turn { position: relative; margin: 23px 0 10px; color: var(--ink); font-size: 14px; font-weight: bold; text-decoration: none; text-align: center }
+.page-turn span { display: block; color: var(--berry); font-size: 24px }
+.turn-paw { position: absolute; width: 22px; opacity: .7 }
+.turn-paw.first { left: -32px; top: 1px; transform: rotate(-25deg) }
+.turn-paw.second { right: -30px; bottom: 0; transform: rotate(20deg) }
+.page-turn.is-visible .turn-paw { animation: paw-appear .55s ease-out both }
+.page-turn.is-visible .turn-paw.second { animation-delay: .25s }
+
+/* Las escenas siguientes usan la misma papelería y los mismos contornos. */
+.scene {
+  position: relative;
+  width: min(100%, 800px);
+  margin: 42px auto;
+  padding: 30px;
+  background: #fff1f7 url("assets/papeleria/papel-lunares.png");
+  border: 4px double #b85c8b;
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px #ffe8f2, 0 0 0 5px #cf79a3, 0 8px 16px #a65a8033;
+  text-align: center;
+}
+.scene h2, dialog h2 {
+  margin: 0 0 12px;
+  color: var(--berry);
+  font-size: clamp(27px, 4.6vw, 45px);
+  line-height: 1.06;
+  -webkit-text-stroke: 1.5px #fff5fa;
+  paint-order: stroke fill;
+  text-shadow: 1px 2px #d18bb0;
+}
+.scene-flags { position: absolute; width: 80%; left: 10%; top: 0 }
+.memory {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 22px;
+  align-items: center;
+  padding-top: 65px;
+  width: min(100%, 880px);
+  border: 0;
+  border-top: 5px double #b85c8b;
+  border-bottom: 5px double #b85c8b;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff0f6;
+}
+.memory-art { position: relative; display: flex; align-items: end; justify-content: center }
+.memory-cake { width: 55%; max-height: 180px; object-fit: contain }
+.memory-marie { width: 43%; max-height: 140px; object-fit: contain }
+.memory-gift { position: absolute; width: 26%; bottom: -8%; left: 0; transform: rotate(-9deg) }
+.memory-bow { position: absolute; width: 24%; bottom: 0; right: 3%; transform: rotate(-12deg) }
+.memory-copy p { line-height: 1.6; margin: 8px 0 }
+.handwritten { font: bold 17px/1.4 var(--script); color: var(--berry) }
+.countdown-scene { width: min(100%, 660px); background: none; border: 0; box-shadow: none }
+.countdown-candle { position: absolute; width: 26px; height: 65px; object-fit: contain; right: 2%; top: 0; transform: rotate(10deg) }
+.countdown-scene .scene-heading { padding: 0 24px }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 16px auto 0; border: 4px double #b85c8b; background: #fff4f8 }
+.countdown div {
+  padding: 8px 3px;
+  border-right: 1px dotted #b85c8b;
+}
+.countdown div:last-child { border-right: 0 }
+.countdown strong { display: block; color: var(--berry); font: 400 clamp(24px, 5vw, 42px) var(--display); font-variant-numeric: tabular-nums }
+.countdown span { font-size: 12px; font-weight: bold }
+.countdown-note, .feedback { margin: 12px 0 0; font-size: 14px; line-height: 1.45 }
+.location {
+  width: min(100%, 660px);
+  padding-right: 14%;
+  background: #fff0ce;
+  border: 2px dashed #b77a87;
+  border-radius: 2px;
+  box-shadow: none;
+}
+.location-balloons { position: absolute; width: 14%; top: 10%; right: 1%; transform: rotate(8deg) }
+.location-streamer { position: absolute; width: 18px; height: 52px; object-fit: contain; top: 6%; left: 2%; transform: rotate(-15deg) }
+.address-paper { padding: 12px; background: #fff5f9; border: 2px dashed #cb80a6; border-radius: 7px }
+.venue { margin: 0 0 5px; font: 400 23px var(--display); color: var(--berry); overflow-wrap: anywhere }
+.address-line { margin: 0 0 12px; overflow-wrap: anywhere; line-height: 1.4 }
+.location-actions, .calendar-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px }
+.rsvp {
+  width: min(100%, 580px);
+  padding-top: 55px;
+  background-color: #fff2f7;
+  background-image: repeating-linear-gradient(transparent 0 29px, #e9bcd155 29px 30px);
+  border-radius: 5px;
+}
+.rsvp-marie { position: absolute; width: 76px; height: 90px; object-fit: contain; top: -32px; right: 12px }
+.rsvp form { display: grid; gap: 10px; text-align: left }
+.rsvp label, .rsvp legend { font-size: 15px; font-weight: bold }
+.rsvp input:not([type=radio]), .rsvp select, .rsvp textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px;
+  border: 1.5px solid #b76c96;
+  border-radius: 6px;
+  background: #fffafd;
+  color: var(--ink);
+}
+.rsvp textarea { resize: vertical }
+.rsvp fieldset { padding: 0; margin: 0; border: 0; min-width: 0 }
+.rsvp legend { margin-bottom: 8px }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.option { display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 8px; background: #fff4f8; border: 1px solid #c479a2; border-radius: 6px }
+.option input { accent-color: var(--berry) }
+.option:has(input:checked) { background: #f5c8de }
+.rsvp .print-button { margin-top: 5px }
+.feedback:empty { display: none }
+.closing { text-align: center; color: var(--berry); padding: 5px 12px 25px; font-family: var(--script) }
+.closing-lace { width: min(100%, 500px); height: 30px; object-fit: fill; margin: 0 auto 12px }
+.closing-marie { display: block; margin: auto; width: 155px; height: 135px }
+.form-privacy { margin: 4px 0; font-size: .85rem; line-height: 1.4; color: #713955 }
+.closing p { margin: 9px 0; font-weight: bold; font-size: 20px }
+.closing strong { font-size: 30px }
+.replay { display: block; margin: 10px auto 0; padding: 10px; border: 0; background: none; color: var(--ink); text-decoration: underline; font: 14px var(--body) }
+dialog {
+  width: min(90%, 440px);
+  padding: 26px;
+  text-align: center;
+  color: var(--ink);
+  background: #fff1f7 url("assets/papeleria/papel-lunares.png");
+  border: 4px double #b85c8b;
+  border-radius: 12px;
+}
+dialog::backdrop { background: #5f294e80 }
+.dialog-close { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 28px; color: var(--berry) }
+.dialog-marie { width: 75px; height: 85px; object-fit: contain; margin: 0 auto 8px }
+.reply-summary { text-align: left; white-space: pre-line; overflow-wrap: anywhere; padding: 10px; background: #fff5f9; border: 1px dashed #c479a2; border-radius: 6px }
+.calendar-actions { margin-top: 14px }
+.confetti {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  top: 55%;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  animation: scatter 1.7s ease-out forwards;
+}
+.confetti.paper-confetti { width: 95px; height: 55px }
+@keyframes paw-appear { from { opacity: 0; scale: .65 } to { opacity: .7; scale: 1 } }
+@keyframes scatter {
+  0% { opacity: 0; transform: translate(0,0) rotate(0) }
+  12% { opacity: 1 }
+  100% { opacity: 0; transform: translate(var(--dx),var(--dy)) rotate(var(--rot)) }
+}
+@keyframes sway { 0%,100% { translate: 0 0 } 50% { translate: 0 -5px } }
+@keyframes twinkle { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+@media (max-width: 640px) {
+  .opening { padding: 14px }
+  .opening-paper {
+    min-height: min(680px, calc(100svh - 32px));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 14px 12px 20px;
+    border-width: 4px;
+    border-radius: 11px;
+  }
+  .opening-paper::before, .birthday-card::before { inset: 6px }
+  .opening-copy h1 { -webkit-text-stroke-width: 1.5px; text-shadow: 1px 2px #a7477a, 2px 3px #a7477a }
+  .print-label { font-size: 10px }
+  .envelope-scene { height: clamp(165px, 53vw, 250px); margin: 8px auto }
+  .envelope { left: 18%; bottom: 4%; width: 64% }
+  .opening-marie { width: 22%; height: 62%; left: -4% }
+  .opening-balloons { width: 15%; height: 42%; right: 1%; top: -4% }
+  .opening-spark { width: 25px; top: 28%; right: 3% }
+  main { padding: 14px 12px; }
+  .birthday-card { padding: 8px 13px 16px; border-width: 4px; border-radius: 11px }
+  .card-heart { display: none }
+  .card-main { display: flex; flex-direction: column; gap: 0 }
+  .title-area { width: 100% }
+  .title-plaque { max-width: 420px; margin: auto }
+  .title-plaque h1 { font-size: clamp(34px, 12vw, 64px) }
+  .celebrant { margin-top: 4px }
+  .character-stage { width: min(100%, 390px); height: clamp(190px, 59vw, 270px); margin-top: 4px }
+  .stage-marie { height: 95%; left: 22%; width: 62% }
+  .printed-details { margin-top: 10px; gap: 6px; grid-template-columns: 1fr 1fr; padding: 8px }
+  .printed-details div:last-child { grid-column: 1 / -1 }
+  .printed-details span { font-size: 15px }
+  .printed-details strong { font-size: 13px }
+  .card-bottom-bow { width: 43px; right: 9px; bottom: 8px }
+  .scene { margin: 30px auto; padding: 20px 13px }
+  .memory { grid-template-columns: 1fr; gap: 5px; padding-top: 44px }
+  .memory-art { width: min(100%, 230px); margin: auto }
+  .memory-cake { width: 100px; height: 100px }
+  .memory-marie { width: 85px; height: 85px }
+  .memory-gift { width: 48px; left: 2%; bottom: -5px }
+  .memory-bow { width: 40px; right: 5% }
+  .location { padding-right: 12% }
+  .countdown-candle { width: 18px; height: 43px; right: 0 }
+  .rsvp { padding-top: 34px }
+  .options { grid-template-columns: 1fr }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .opening { padding: 12px }
+  .opening-paper { display: block; min-height: 0; padding-top: 5px; padding-bottom: 12px }
+  .opening-flags { width: 45% }
+  .opening-copy h1 { font-size: 30px }
+  .opening-copy .print-label { margin-bottom: 2px }
+  .envelope-scene { height: 145px; width: 360px; margin: 2px auto }
+  .opening-hint { margin-top: 5px }
+  .print-button { min-height: 38px; padding: 6px 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important }
+}

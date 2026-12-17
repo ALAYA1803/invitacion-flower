@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../styles.css">
+  <title>Portada para compartir</title>
+  <style>
+    html, body { width: 1200px; height: 630px; overflow: hidden }
+    body { display: grid; place-items: center; padding: 24px }
+    .birthday-card { width: 1150px; height: 580px; padding: 12px 40px }
+    .card-flags { width: 730px }
+    .card-intro { font-size: 24px }
+    .card-main { grid-template-columns: 1.05fr .95fr; gap: 28px }
+    .title-plaque { max-width: 490px; margin: auto }
+    .title-plaque h1 { font-size: 78px }
+    .celebrant { font-size: 58px }
+    .character-stage { height: 290px }
+    .card-signoff { font-size: 24px; margin-top: 4px }
+  </style>
+</head>
+<body>
+  <article class="birthday-card">
+    <img class="card-flags" src="../assets/papeleria/banderines.png" alt="">
+    <p class="card-intro">¡Te invito a festejar mi cumpleaños!</p>
+    <div class="card-main">
+      <div class="title-area">
+        <div class="title-plaque">
+          <img src="../assets/optimized/cartel-escarchado.png" alt="">
+          <h1>Mis <span>30</span><br>añitos</h1>
+        </div>
+        <p class="celebrant">Flor Maria</p>
+      </div>
+      <div class="character-stage">
+        <img class="stage-balloons sticker" src="../assets/optimized/balloons.png" alt="">
+        <img class="stage-marie sticker" src="../assets/characters/marie-sitting.png" alt="">
+        <img class="stage-butterfly sticker" src="../assets/optimized/butterfly.png" alt="">
+        <img class="stage-flowers" src="../assets/optimized/flowers.png" alt="">
+      </div>
+    </div>
+    <p class="card-signoff">¡No faltes!</p>
+    <img class="card-bottom-bow" src="../assets/optimized/pink-bow.png" alt="">
+  </article>
+</body>
+</html>

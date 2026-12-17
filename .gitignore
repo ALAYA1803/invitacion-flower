@@ -1,0 +1,41 @@
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+.clasp.json
+.clasprc.json
+client_secret*.json
+credentials*.json
+service-account*.json
+*.pem
+*.key
+/.google-apps-script/
+
+# Dependencias y cachés
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.gif-tools/
+.sheet-build/
+coverage/
+
+# Referencias locales y capturas generadas
+/referencias/
+/tests/screenshots/
+/tests/.browser-profile-*/
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.log
+*.tmp
+*.bak
+*.swp
+*~
