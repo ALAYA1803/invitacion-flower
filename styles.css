@@ -371,7 +371,7 @@ main { width: 100%; padding: 30px 16px 24px }
   .memory-gift { bottom: 42px }
   .memory-bow { width: 18%; bottom: 0; right: 8% }
 }
-.memory-copy p { line-height: 1.6; margin: 8px 0 }
+.memory-copy p { line-height: 1.6; margin: 12px 0 }
 .handwritten { font: bold 17px/1.4 var(--script); color: var(--berry) }
 .countdown-scene { width: min(100%, 660px); background: none; border: 0; box-shadow: none }
 .countdown-candle { position: absolute; width: 26px; height: 65px; object-fit: contain; right: 2%; top: 0; transform: rotate(10deg) }
@@ -465,6 +465,17 @@ dialog h2 { overflow-wrap: anywhere }
 .dialog-marie { width: 75px; height: 85px; object-fit: contain; margin: 0 auto 8px }
 .reply-summary { text-align: left; white-space: pre-line; overflow-wrap: anywhere; padding: 10px; background: #fff5f9; border: 1px dashed #c479a2; border-radius: 6px }
 .calendar-actions { margin-top: 14px }
+.keepsake-actions { margin-top: 12px }
+.keepsake-preview {
+  width: auto;
+  max-width: 100%;
+  max-height: min(52vh, 560px);
+  margin: 12px auto;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px #71395533;
+}
+.keepsake-hint { font-size: 13px; line-height: 1.4; margin: 12px 0 0 }
+#keepsakeDialog { max-height: 92vh; max-height: 92dvh; overflow: auto }
 .confetti {
   position: fixed;
   z-index: 20;
@@ -535,7 +546,6 @@ dialog h2 { overflow-wrap: anywhere }
   .opening-paper { display: block; min-height: 0; padding-top: 5px; padding-bottom: 12px }
   .opening-flags { width: 45% }
   .opening-copy h1 { font-size: 30px }
-  .opening-copy .print-label { margin-bottom: 2px }
   .envelope-scene { height: 145px; width: 360px; margin: 2px auto }
   .opening-hint { margin-top: 5px }
   .print-button { min-height: 38px; padding: 6px 16px }

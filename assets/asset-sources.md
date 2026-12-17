@@ -4,6 +4,8 @@
 
 `characters/gatita-marie.png` fue aportada para la portada de la invitación. No se proporcionó información sobre su licencia.
 
+`characters/gatito nuevo.png` fue aportada para la tarjeta principal. Su copia optimizada está en `optimized/gatito-nuevo.png`.
+
 `characters/gatita-mapa.png` fue aportada para la ubicación. La copia de menor tamaño está en `optimized/gatita-mapa.png`.
 
 La carpeta `referencias/` conserva los archivos recibidos. La dirección visual toma de las tarjetas antiguas los bordes impresos, los campos para completar y los contornos gruesos. Los carteles de tecnopor de las referencias 3, 4, 6, 7 y 8 inspiraron el título con escarcha. Las fotos de decoración aportaron los banderines y los colores de fiesta.

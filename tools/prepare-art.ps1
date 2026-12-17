@@ -147,6 +147,7 @@ $sizes = @{
     'assets\decorations\birthday-cake.png'=420
     'assets\decorations\butterfly.png'=260
     'assets\decorations\flowers.png'=300
+    'assets\characters\gatito nuevo.png'=640
     'assets\characters\gatita-mapa.png'=420
     'assets\papeleria\cartel-escarchado.png'=1000
     'assets\papeleria\regalo-estrellitas.png'=300
@@ -160,7 +161,7 @@ foreach ($entry in $sizes.GetEnumerator()) {
     $graphics = Get-PaperGraphics $bitmap
     $graphics.CompositingMode = [System.Drawing.Drawing2D.CompositingMode]::SourceCopy
     $graphics.DrawImage($image,0,0,$width,$height)
-    $name = [System.IO.Path]::GetFileName($source)
+    $name = [System.IO.Path]::GetFileName($source).Replace(' ', '-')
     $bitmap.Save((Join-Path $optimized $name),[System.Drawing.Imaging.ImageFormat]::Png)
     $graphics.Dispose(); $bitmap.Dispose(); $image.Dispose()
 }

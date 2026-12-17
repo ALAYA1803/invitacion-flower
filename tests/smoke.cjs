@@ -114,6 +114,8 @@ async function main() {
       });
       await navigate(base + "/");
       assert(await evaluate("!document.getElementById('opening').hidden"));
+      assert(await evaluate("document.querySelector('.opening-copy h1').textContent.includes('¡Tienes una invitación')"));
+      assert(await evaluate("!document.querySelector('.opening-copy .print-label')"));
       assert(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
       const label = width === 390 ? "movil" : width === 1440 ? "escritorio" : "";
       if (label) await screenshot("sobre-" + label, width, height);
@@ -127,6 +129,9 @@ async function main() {
       assert(await evaluate("!document.getElementById('invitation').hidden"));
       assert(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
       assert(await evaluate("document.querySelector('.closing-marie').getBoundingClientRect().width <= 155"));
+      assert.equal(await evaluate("document.querySelector('.celebrant').textContent"), "Flor");
+      assert(await evaluate("document.querySelector('.stage-marie').getAttribute('src').includes('gatito-nuevo.png')"));
+      assert(await evaluate("document.querySelector('.memory-copy').textContent.includes('Porque crecer es inevitable, pero nunca dejamos de llevar un niño dentro. 🎈💕')"));
       assert(await evaluate("document.getElementById('days').textContent !== '--'"));
       assert.equal(await evaluate("document.querySelector('.address-line').textContent"), "Mercedes Gallagher de Parks 377, San Miguel 15087");
       assert.equal(await evaluate("document.getElementById('mapLink').href"), "https://maps.app.goo.gl/rHdzSXd5c4XNAt5H8");
@@ -141,7 +146,7 @@ async function main() {
         assert(await evaluate("document.querySelector('.memory-bow').getBoundingClientRect().top >= document.querySelector('.memory-marie').getBoundingClientRect().bottom"));
         assert(await evaluate("document.querySelector('.memory .scene-flags').getBoundingClientRect().bottom <= document.querySelector('.memory h2').getBoundingClientRect().top"));
       }
-      const broken = await evaluate("Array.from(document.images).filter(i => i.complete && !i.naturalWidth).map(i => i.src)");
+      const broken = await evaluate("Array.from(document.images).filter(i => i.getAttribute('src') && i.complete && !i.naturalWidth).map(i => i.src)");
       assert.deepEqual(broken, []);
       if (label) {
         await screenshot("tarjeta-" + label, width, height);
@@ -238,7 +243,20 @@ async function main() {
     assert(await evaluate("document.getElementById('replyDialog').open"));
     assert.equal(await evaluate("document.getElementById('replyTitle').textContent"), "¡Nos vemos en la fiesta, Invitado!");
     assert(await evaluate("!document.getElementById('calendarActions').hidden"));
+    assert(await evaluate("!document.getElementById('downloadIcs')"));
     assert(await evaluate("window.rsvpTestPayloads.length === 2 && window.rsvpTestPayloads[0].id === window.rsvpTestPayloads[1].id"));
+    await evaluate("document.getElementById('saveInvitation').click(); true");
+    await until(() => evaluate("document.getElementById('keepsakeDialog').open"), "imagen personalizada");
+    assert.equal(await evaluate("document.getElementById('downloadInvitation').download"), "invitacion-flor-invitado-de-prueba.png");
+    assert(await evaluate("document.getElementById('keepsakePreview').alt.includes('Invitado de prueba')"));
+    await evaluate("document.getElementById('keepsakePreview').decode().then(() => true)");
+    assert(await evaluate("document.getElementById('keepsakePreview').naturalWidth === 1080 && document.getElementById('keepsakePreview').naturalHeight === 1350"));
+    const imageData = await evaluate("fetch(document.getElementById('downloadInvitation').href).then(r => r.blob()).then(blob => new Promise(resolve => { const reader = new FileReader(); reader.onload = () => resolve(reader.result.split(',')[1]); reader.readAsDataURL(blob); }))");
+    const imageBytes = Buffer.from(imageData, "base64");
+    assert.equal(imageBytes.toString("hex", 0, 8), "89504e470d0a1a0a");
+    fs.writeFileSync(path.join(screenshots, "recuerdo-personalizado.png"), imageBytes);
+    await evaluate("document.getElementById('closeKeepsake').click(); true");
+    assert(await evaluate("document.getElementById('replyDialog').open && !document.getElementById('keepsakeDialog').open"));
     await navigate(base + "/?sheet-test&no-test");
     await evaluate("document.getElementById('guestName').value='Rodrigo Pérez'; document.querySelector('[name=attendance][value=no]').click(); document.getElementById('guestMessage').value='Un abrazo'; document.getElementById('rsvpForm').requestSubmit(); true");
     await delay(150);
@@ -247,6 +265,14 @@ async function main() {
     assert(await evaluate("document.getElementById('replyExplanation').textContent.includes('no puedas acompañarme')"));
     assert(await evaluate("document.getElementById('calendarActions').hidden && !document.querySelector('.confetti')"));
     assert(await evaluate("window.rsvpTestPayloads[0].attendance === 'no' && window.rsvpTestPayloads[0].count === 0"));
+    await evaluate("document.getElementById('saveInvitation').click(); true");
+    await until(() => evaluate("document.getElementById('keepsakeDialog').open"), "recuerdo sin asistencia");
+    assert.equal(await evaluate("document.getElementById('downloadInvitation').download"), "invitacion-flor-rodrigo-perez.png");
+    await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    await evaluate("document.getElementById('keepsakePreview').decode().then(() => true)");
+    assert(await evaluate("document.getElementById('keepsakeDialog').getBoundingClientRect().width <= innerWidth"));
+    await screenshot("recuerdo-vista-movil", 390, 844);
+    await evaluate("document.getElementById('closeKeepsake').click(); true");
     await navigate(base + "/?sheet-test&receipt-test");
     await evaluate(`document.getElementById('guestName').value='Invitado de prueba';
       document.querySelector('[name=attendance][value=yes]').click();
@@ -277,6 +303,9 @@ async function main() {
     assert.deepEqual(errors, []);
     console.log("OK: 7 anchos, apertura, imágenes, formulario, calendario, mapa, repetición y capturas.");
     await send("Browser.close").catch(() => {});
+  } catch (error) {
+    console.error("Falló una comprobación del navegador.", error);
+    throw error;
   } finally {
     if (socket) socket.close();
     if (browser && !browser.killed) browser.kill();
@@ -285,7 +314,11 @@ async function main() {
     const target = path.resolve(profile);
     assert(path.dirname(target) === path.resolve(__dirname) && path.basename(target).startsWith(".browser-profile-"));
     await delay(400);
-    fs.rmSync(target, { recursive: true, force: true, maxRetries: 8, retryDelay: 200 });
+    try {
+      fs.rmSync(target, { recursive: true, force: true, maxRetries: 8, retryDelay: 200 });
+    } catch (error) {
+      console.warn("No se pudo retirar el perfil temporal del navegador:", error.message);
+    }
   }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

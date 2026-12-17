@@ -4,23 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8c6dc">
-  <meta name="description" content="¡Flor Maria te invita a festejar sus 30 añitos!">
+  <meta name="description" content="¡Flor te invita a festejar sus 30 añitos!">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alaya1803.github.io/invitacion-flower/">
   <meta property="og:locale" content="es_PE">
-  <meta property="og:site_name" content="Mis 30 añitos · Flor Maria">
-  <meta property="og:title" content="Mis 30 añitos · Flor Maria">
-  <meta property="og:description" content="¡Flor Maria cumple 30 añitos! Abre el sobre y confirma tu asistencia. 💗">
+  <meta property="og:site_name" content="Mis 30 añitos · Flor">
+  <meta property="og:title" content="Mis 30 añitos · Flor">
+  <meta property="og:description" content="¡Flor cumple 30 añitos! Abre el sobre y confirma tu asistencia. 💗">
   <!-- node tools/configure-share.cjs https://usuario.github.io/repositorio/ -->
   <meta property="og:image" content="https://alaya1803.github.io/invitacion-flower/assets/papeleria/portada-social.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tarjeta rosa Mis 30 añitos de Flor Maria con Marie">
-  <title>Mis 30 añitos · Flor Maria</title>
+  <meta property="og:image:alt" content="Tarjeta rosa Mis 30 añitos de Flor con Marie">
+  <title>Mis 30 añitos · Flor</title>
   <link rel="icon" href="assets/decorations/hearts.png">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
+  <script src="keepsake.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body class="is-closed">
@@ -28,7 +29,6 @@
     <div class="opening-paper">
       <img class="opening-flags" src="assets/papeleria/banderines.png" alt="">
       <div class="opening-copy">
-        <p class="print-label">Cumpleaños de Flor Maria</p>
         <h1>¡Tienes una invitación<br>muy especial!</h1>
       </div>
       <div class="envelope-scene">
@@ -38,7 +38,7 @@
           <img class="envelope-layer envelope-back" src="assets/envelope/envelope-back.png" alt="">
           <span class="letter-preview">
             <img src="assets/optimized/pink-bow.png" alt="">
-            <strong>Mis 30 añitos</strong><small>Flor Maria</small>
+            <strong>Mis 30 añitos</strong><small>Flor</small>
           </span>
           <img class="envelope-layer envelope-front" src="assets/envelope/envelope-front.png" alt="">
           <img class="envelope-layer envelope-flap" src="assets/envelope/envelope-flap.png" alt="">
@@ -65,11 +65,11 @@
               <img src="assets/optimized/cartel-escarchado.png" alt="">
               <h1 id="hero-heading" tabindex="-1">Mis <span>30</span><br>añitos</h1>
             </div>
-            <p class="celebrant">Flor Maria</p>
+            <p class="celebrant">Flor</p>
           </div>
           <div class="character-stage">
             <img class="stage-balloons sticker" src="assets/optimized/balloons.png" alt="">
-            <img class="stage-marie sticker" src="assets/characters/marie-sitting.png" alt="Marie, la gatita de Los Aristogatos">
+            <img class="stage-marie sticker" src="assets/optimized/gatito-nuevo.png" alt="Marie, la gatita de Los Aristogatos">
             <img class="stage-butterfly sticker" src="assets/optimized/butterfly.png" alt="">
             <img class="stage-flowers" src="assets/optimized/flowers.png" alt="">
           </div>
@@ -100,8 +100,9 @@
       </div>
       <div class="memory-copy">
         <h2>Por un día, volvamos a ser niños</h2>
-        <p>Recordemos aquellas fiestas llenas de globos, piñatas, juegos, dulces y sorpresas. Porque cumplir años también es una oportunidad para disfrutar como cuando éramos pequeños.</p>
-        <p class="handwritten">Porque los años pasan, pero nunca dejamos de ser niños.</p>
+        <p>¿Se acuerdan de lo felices que éramos de pequeños? Los globos, las piñatas, los juegos, los dulces y tantas cosas sencillas que hacían especiales nuestros cumpleaños.</p>
+        <p>Me encantaría que volvamos a vivir un poquito de esa magia, divertirnos y disfrutar como niños.</p>
+        <p class="handwritten">Porque crecer es inevitable, pero nunca dejamos de llevar un niño dentro. 🎈💕</p>
       </div>
     </section>
 
@@ -144,7 +145,7 @@
     <section class="scene rsvp" id="confirmar">
       <img class="rsvp-marie sticker" src="assets/characters/marie-smiling.png" alt="" loading="lazy">
       <div class="scene-heading">
-        <p class="print-label">Una notita para Flor Maria</p>
+        <p class="print-label">Una notita para Flor</p>
         <h2>¿Vendrás a mi cumple?</h2>
       </div>
       <form id="rsvpForm">
@@ -166,7 +167,7 @@
         </div>
         <label for="guestMessage">Un mensajito (opcional)</label>
         <textarea id="guestMessage" name="guestMessage" maxlength="300" rows="3" placeholder="Déjame unas palabras…"></textarea>
-        <p class="form-privacy" id="formPrivacy" hidden>Tu respuesta se guardará en la hoja privada de Flor Maria para organizar la fiesta.</p>
+        <p class="form-privacy" id="formPrivacy" hidden>Tu respuesta se guardará en la hoja privada de Flor para organizar la fiesta.</p>
         <button class="print-button" type="submit">¡Confirmar mi asistencia!</button>
         <p id="formStatus" class="feedback" role="status"></p>
       </form>
@@ -179,7 +180,7 @@
         <img src="assets/characters/gata-marie-corazones-loop.gif" alt="" loading="lazy">
       </picture>
       <p>¡Te espero con mucho cariño!</p>
-      <strong>Flor Maria ♡</strong>
+      <strong>Flor ♡</strong>
       <button class="replay" id="replayButton" type="button">Volver a abrir el sobre</button>
     </footer>
   </main>
@@ -193,8 +194,23 @@
     <a class="print-button" id="sendWhatsApp" target="_blank" rel="noopener noreferrer" hidden>Enviar por WhatsApp</a>
     <div class="calendar-actions" id="calendarActions" hidden>
       <a class="print-button secondary" id="calendarLink" target="_blank" rel="noopener noreferrer">Google Calendar</a>
-      <button class="print-button secondary" id="downloadIcs" type="button">Descargar .ics</button>
     </div>
+    <div class="keepsake-actions">
+      <button class="print-button secondary" id="saveInvitation" type="button">Guardar invitación en imagen</button>
+      <p class="feedback" id="keepsakeStatus" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog id="keepsakeDialog" aria-labelledby="keepsakeTitle">
+    <button class="dialog-close" id="closeKeepsake" type="button" aria-label="Cerrar vista previa">×</button>
+    <h2 id="keepsakeTitle">Tu invitación de recuerdo</h2>
+    <img class="keepsake-preview" id="keepsakePreview" alt="Invitación personalizada">
+    <div class="calendar-actions">
+      <a class="print-button" id="downloadInvitation" download="invitacion-flor.png">Descargar imagen</a>
+      <button class="print-button secondary" id="shareInvitation" type="button" hidden>Compartir imagen</button>
+    </div>
+    <p class="feedback" id="shareStatus" role="status"></p>
+    <p class="keepsake-hint">También puedes mantener pulsada la imagen para guardarla en tu celular.</p>
   </dialog>
 </body>
 </html>

@@ -129,37 +129,84 @@ function celebrate() {
   }
 }
 const calendarStamp = date => date.toISOString().replace(/[-:]|\.\d{3}/g, "");
-const calendarTitle = "Mis 30 añitos — " + (cfg.name || "Flor Maria");
+const calendarTitle = "Mis 30 añitos — " + (cfg.name || "Flor");
 const calendarLocation = [cfg.venue, cfg.address].filter(Boolean).join(", ");
 if (start) {
   const params = new URLSearchParams({
     action: "TEMPLATE", text: calendarTitle,
     dates: calendarStamp(start) + "/" + calendarStamp(end || start),
-    details: "¡Cumpleaños de " + (cfg.name || "Flor Maria") + "!",
+    details: "¡Cumpleaños de " + (cfg.name || "Flor") + "!",
     location: calendarLocation
   });
   $("calendarLink").href = "https://calendar.google.com/calendar/render?" + params;
-  $("downloadIcs").addEventListener("click", () => {
-    const escapeIcs = value => String(value).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Flor Maria//Mis 30 añitos//ES",
-      "BEGIN:VEVENT", "UID:flor-30-" + start.getTime() + "@invitacion.local",
-      "DTSTAMP:" + calendarStamp(new Date()), "DTSTART:" + calendarStamp(start)];
-    if (end) lines.push("DTEND:" + calendarStamp(end));
-    lines.push("SUMMARY:" + escapeIcs(calendarTitle));
-    if (calendarLocation) lines.push("LOCATION:" + escapeIcs(calendarLocation));
-    lines.push("END:VEVENT", "END:VCALENDAR");
-    const url = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "mis-30-anitos.ics";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
 }
 const endpointConfigured = Boolean(cfg.rsvpEndpoint);
 $("formPrivacy").hidden = !endpointConfigured;
 let rsvpPending = false;
 let lastSubmission = null;
+let keepsakeRecipient = "";
+let keepsakeUrl = null;
+let keepsakeFile = null;
+function prepareKeepsake(name) {
+  keepsakeRecipient = name;
+  $("keepsakeStatus").textContent = "";
+}
+function canShareKeepsake(file) {
+  try {
+    return Boolean(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+  } catch { return false; }
+}
+$("saveInvitation").addEventListener("click", async () => {
+  if (!keepsakeRecipient) return;
+  const recipient = keepsakeRecipient;
+  const button = $("saveInvitation");
+  button.disabled = true;
+  $("keepsakeStatus").textContent = "Preparando tu invitación…";
+  try {
+    const blob = await createInvitationKeepsake({
+      recipient, host: cfg.name || "Flor", date: event.date, time: event.time,
+      venue: event.venue, address: event.address
+    });
+    if (!$("replyDialog").open || recipient !== keepsakeRecipient) return;
+    const slug = recipient.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "invitado";
+    const filename = "invitacion-flor-" + slug + ".png";
+    if (keepsakeUrl) URL.revokeObjectURL(keepsakeUrl);
+    keepsakeUrl = URL.createObjectURL(blob);
+    keepsakeFile = typeof File === "function" ? new File([blob], filename, { type: "image/png" }) : null;
+    $("keepsakePreview").src = keepsakeUrl;
+    $("keepsakePreview").alt = "Invitación de " + (cfg.name || "Flor") + " para " + recipient;
+    $("downloadInvitation").href = keepsakeUrl;
+    $("downloadInvitation").download = filename;
+    $("shareInvitation").hidden = !canShareKeepsake(keepsakeFile);
+    $("shareStatus").textContent = "";
+    $("keepsakeDialog").showModal();
+  } catch {
+    $("keepsakeStatus").textContent = location.protocol === "file:"
+      ? "Abre la invitación desde su enlace web para guardar la imagen."
+      : "No pudimos crear la imagen. Inténtalo de nuevo.";
+  } finally {
+    if ($("keepsakeStatus").textContent === "Preparando tu invitación…") $("keepsakeStatus").textContent = "";
+    button.disabled = false;
+  }
+});
+$("shareInvitation").addEventListener("click", async () => {
+  if (!canShareKeepsake(keepsakeFile)) return;
+  try {
+    await navigator.share({ files: [keepsakeFile] });
+  } catch (error) {
+    if (error.name !== "AbortError") $("shareStatus").textContent = "No se pudo compartir. Puedes descargar la imagen.";
+  }
+});
+$("closeKeepsake").addEventListener("click", () => $("keepsakeDialog").close());
+$("keepsakeDialog").addEventListener("close", () => {
+  const url = keepsakeUrl;
+  keepsakeUrl = null;
+  keepsakeFile = null;
+  $("keepsakePreview").removeAttribute("src");
+  $("downloadInvitation").removeAttribute("href");
+  if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 function submissionId() {
   if (crypto.randomUUID) return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -239,14 +286,14 @@ $("rsvpForm").addEventListener("submit", async e => {
   }
   const message = $("guestMessage").value.trim();
   const firstName = name.split(/\s+/)[0];
-  const summary = ["¡Hola " + (cfg.name || "Flor Maria") + "!", "Soy " + name + ".",
+  const summary = ["¡Hola " + (cfg.name || "Flor") + "!", "Soy " + name + ".",
     attendance === "yes" ? "Confirmo mi asistencia a tus 30 añitos." : "Esta vez no podré acompañarte.",
     attendance === "yes" ? "Personas en total: " + $("guestCount").value : "",
     message ? "Mensajito: " + message : ""].filter(Boolean).join("\n");
   $("replySummary").textContent = summary;
   if (endpointConfigured) {
     if (!validEndpoint(cfg.rsvpEndpoint)) {
-      $("formStatus").textContent = "La confirmación todavía no está configurada. Avísale a Flor Maria.";
+      $("formStatus").textContent = "La confirmación todavía no está configurada. Avísale a Flor.";
       return;
     }
     const fields = $("rsvpForm").querySelectorAll("input, select, textarea, button[type=submit]");
@@ -264,6 +311,7 @@ $("rsvpForm").addEventListener("submit", async e => {
       $("sendWhatsApp").hidden = true;
       $("calendarActions").hidden = !start || attendance !== "yes";
       $("formStatus").textContent = "Respuesta guardada.";
+      prepareKeepsake(name);
       $("replyDialog").showModal();
       if (attendance === "yes") celebrate();
     } catch {
@@ -287,6 +335,7 @@ $("rsvpForm").addEventListener("submit", async e => {
   if (ready) $("sendWhatsApp").href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(summary);
   else $("sendWhatsApp").removeAttribute("href");
   $("formStatus").textContent = "";
+  prepareKeepsake(name);
   $("replyDialog").showModal();
   if (attendance === "yes") celebrate();
 });
