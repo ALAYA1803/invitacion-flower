@@ -2,7 +2,7 @@
 window.EVENT_CONFIG = {
   name: "Flor",
   // Fecha y hora de la fiesta en Lima.
-  dateTime: "2026-12-19T21:00:00-05:00",
+  dateTime: "2026-12-19T16:00:00-05:00",
   // Opcional. Usa el mismo formato ISO si conoces la hora de cierre.
   endDateTime: "",
   // Se calculan automáticamente a partir de dateTime si se dejan vacíos.

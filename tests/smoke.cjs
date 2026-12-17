@@ -133,6 +133,8 @@ async function main() {
       assert(await evaluate("document.querySelector('.stage-marie').getAttribute('src').includes('gatito-nuevo.png')"));
       assert(await evaluate("document.querySelector('.memory-copy').textContent.includes('Porque crecer es inevitable, pero nunca dejamos de llevar un niño dentro. 🎈💕')"));
       assert(await evaluate("document.getElementById('days').textContent !== '--'"));
+      assert(await evaluate("document.querySelector('[data-event=time]').textContent.includes('4:00') && document.querySelector('[data-event=time]').textContent.includes('p')"));
+      assert(await evaluate("document.getElementById('calendarLink').href.includes('20261219T210000Z')"));
       assert.equal(await evaluate("document.querySelector('.address-line').textContent"), "Mercedes Gallagher de Parks 377, San Miguel 15087");
       assert.equal(await evaluate("document.getElementById('mapLink').href"), "https://maps.app.goo.gl/rHdzSXd5c4XNAt5H8");
       assert(await evaluate(`(() => {
